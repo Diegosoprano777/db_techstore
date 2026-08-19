@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechStore Backend System{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ts-primary: #0d6efd;
+            --ts-dark: #0f172a;
+            --ts-accent: #38bdf8;
+            --ts-bg: #f8fafc;
+            --ts-card-bg: #ffffff;
+            --ts-text: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ts-bg);
+            color: var(--ts-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-techstore {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .signature-banner {
+            background-color: #0284c7;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 8px 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #0369a1;
+        }
+
+        .signature-banner-footer {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 12px;
+            margin-top: auto;
+            border-top: 1px solid #334155;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            background: var(--ts-card-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge-stock {
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .btn-action {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 8px 16px;
+        }
+
+        .alert-dismissible {
+            border-radius: 10px;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Firma Requerida en la Barra de Navegación del Taller SENA -->
+    <div class="signature-banner">
+        ========================================================<br>
+        SISTEMA TECHSTORE - Desarrollado por:  Diego sanchez ficha 9293664<br>
+        ========================================================
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-techstore py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="{% url 'listar_productos' %}">
+                <i class="fa-solid fa-laptop-code me-2 text-info"></i> TechStore
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTechStore">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarTechStore">
+                {% if user.is_authenticated %}
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link text-light fs-6" href="{% url 'listar_productos' %}">
+                            <i class="fa-solid fa-boxes-stacked me-1"></i> Inventario Productos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light fs-6" href="{% url 'registrar_venta' %}">
+                            <i class="fa-solid fa-cart-shopping me-1 text-success"></i> Nueva Venta
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light fs-6" href="{% url 'listar_ventas' %}">
+                            <i class="fa-solid fa-receipt me-1 text-warning"></i> Historial Ventas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light fs-6" href="{% url 'categorias_list' %}">
+                            <i class="fa-solid fa-tags me-1"></i> Categorías
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-secondary p-2 fs-6">
+                        <i class="fa-solid fa-user-circle me-1"></i> {{ user.first_name|default:user.username }}
+                    </span>
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm btn-action">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar Sesión
+                    </a>
+                </div>
+                {% else %}
+                <div class="d-flex ms-auto gap-2">
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-action">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar Sesión
+                    </a>
+                    <a href="{% url 'register' %}" class="btn btn-info btn-action text-white">
+                        <i class="fa-solid fa-user-plus me-1"></i> Registrarse
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Container -->
+    <main class="container py-4 flex-grow-1">
+        <!-- Django Messages System -->
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow-sm" role="alert">
+                        {% if message.tags == 'error' %}
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        {% elif message.tags == 'success' %}
+                            <i class="fa-solid fa-circle-check me-2"></i>
+                        {% else %}
+                            <i class="fa-solid fa-circle-info me-2"></i>
+                        {% endif %}
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Firma Requerida Pie de Página SENA -->
+    <footer class="signature-banner-footer">
+        ========================================================<br>
+        SISTEMA TECHSTORE - Desarrollado por: Aprendiz ADSO (TechStore SENA)<br>
+        ========================================================
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
